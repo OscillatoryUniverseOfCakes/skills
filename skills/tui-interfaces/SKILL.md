@@ -236,8 +236,6 @@ async with app.run_test(size=(80, 24)) as pilot:
 
 ## Карта референсов (детали вынесены из SKILL.md — читать по теме)
 
-- `references/textual-8-deltas.md` — поведение новых версий относительно актуального API.
 - `references/textual-known-issues.md` — известные баги 8.2.8 с воркэраундами (GitHub issues, 2026-12).
 - `references/python-versions.md` — матрица 3.10/3.12/3.14, eager task factory, правила requires-python.
 - `references/textual-live-user-lessons.md` — фидбек пользователя по реальным TUI (раскладка, копирование, оценки).
-- `references/external-tui-skills.md` — обзор внешних скиллов по TUI.
