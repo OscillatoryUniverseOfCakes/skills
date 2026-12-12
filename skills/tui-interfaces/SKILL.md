@@ -205,6 +205,15 @@ async with app.run_test(size=(80, 24)) as pilot:
     `app.resize((40,8))` → `app.resize((120,35))` → всё рендерится.
 11. **Однозадачные утилиты — автостарт**, клавиша «старт»/модалка выбора — антипаттерн;
     Ctrl+C = выход (не «отмена»). См. `references/textual-live-user-lessons.md`.
+12. **`wait_for_complete([])` дедлочит** (#6812): пустой список falsy → ждёт ВСЕХ воркеров,
+    из воркера — вечный deadlock. Передавай явный список или `None`.
+13. **Python 3.12+ меняет тайминг воркеров** (#6792): `run_test()` не ставит
+    `asyncio.eager_task_factory` (в отличие от `run()`), порядок задач в тестах ≠ проду.
+    Тесты на polling состояний, не на порядок; `requires-python = ">=3.10"`, прогон на 3.10
+    и 3.12; без StrEnum/TaskGroup/tomllib ради 3.10.
+14. **Версия библиотеки важнее версии Python**: все питфоллы — поведения Textual 8.2.8,
+    воспроизводятся на 3.10/3.12/3.14 одинаково. База известных багов с воркэраундами:
+    `references/textual-known-issues.md`; версии: `references/python-versions.md`.
 
 ## 8. Чек-лист «почему это выглядит круто»
 
@@ -224,3 +233,11 @@ async with app.run_test(size=(80, 24)) as pilot:
   Скопируй, замени `_work()` на свою логику с колбэками — и готово.
 - `stw_probbus/tui.py` — эталонная реализация (проект f_ckbus).
 - Тесты TUI: `tests/test_tui.py` в том же проекте.
+
+## Карта референсов (детали вынесены из SKILL.md — читать по теме)
+
+- `references/textual-8-deltas.md` — поведение новых версий относительно актуального API.
+- `references/textual-known-issues.md` — известные баги 8.2.8 с воркэраундами (GitHub issues, 2026-12).
+- `references/python-versions.md` — матрица 3.10/3.12/3.14, eager task factory, правила requires-python.
+- `references/textual-live-user-lessons.md` — фидбек пользователя по реальным TUI (раскладка, копирование, оценки).
+- `references/external-tui-skills.md` — обзор внешних скиллов по TUI.
